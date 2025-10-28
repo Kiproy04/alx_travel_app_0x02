@@ -136,3 +136,15 @@ class Review(models.Model):
         from django.core.exceptions import ValidationError
         if not (1 <= self.rating <= 5):
             raise ValidationError("Rating must be between 1 and 5.")
+
+
+class Payment(models.Model):
+    booking_reference = models.CharField(max_length=100, unique=True)
+    transaction_id = models.CharField(max_length=100, blank=True, null=True)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_status = models.CharField(max_length=20, default="Pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.booking_reference} - {self.status}"
